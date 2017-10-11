@@ -23,10 +23,15 @@ Display all target project locales along with their description.
 smartling-cli projects locales
 ```
 
-Upload file as is for translation with automatic file type detection.
+List the source files in the currently configured project
+```
+smartling-cli files list
+```
+
+
+Upload a source language file as-is for translation, to the currently configured project, with automatic file type detection
 ```
 smartling-cli files push my-file.txt
 ```
 
 Find more [example usages there](examples.md).
-
