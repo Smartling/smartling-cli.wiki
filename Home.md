@@ -9,12 +9,14 @@ See the [Installation](https://github.com/Smartling/smartling-cli/wiki/Installat
 
 # Initial configuration
 
-First of all, you need to create config file with authentication parameters
-for your project. To ease process, there is `init` command:
+First of all, you need to create a configuration file that will store the Smartling API authentication parameters for your project or Account. To help you create the file there is an interactive `init` command which will create the file for you in the current directory
 
 ```
 smartling-cli init
 ```
+
+After running through the init a smartling.yml file will be in the current directory.
+If you run init again when there is already a smartling.yml file present, it will *overwrite* the current file.
 
 # Example usages
 
@@ -35,3 +37,7 @@ smartling-cli files push my-file.txt
 ```
 
 Find more [example usages there](examples.md).
+
+
+# Errors
+The CLI Tool uses standard out and standard error (stdout / stderr) to log its actions and error conditions.
