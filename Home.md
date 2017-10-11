@@ -18,7 +18,7 @@ smartling-cli init
 
 # Example usages
 
-Display all target project locales along with their description.
+Display all target locales along with their description, for the currently configured project.
 ```
 smartling-cli projects locales
 ```
