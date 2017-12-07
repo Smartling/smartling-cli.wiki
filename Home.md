@@ -7,6 +7,16 @@ Currently alpha release, commands and parameters are subject to change.
 
 See the [Installation](https://github.com/Smartling/smartling-cli/wiki/Installation) page for all options and instructions.
 
+# Basic Help / Documentation
+
+Documentation is built-in. Use the --help option with any command to get detailed help for that specific command.
+
+Examples:
+
+smartling-cli --help
+smartling-cli files push --help
+
+
 # Initial configuration
 
 First of all, you need to create a configuration file that will store the Smartling API authentication parameters for your project or Account. To help you create the file there is an interactive `init` command which will create the file for you in the current directory
