@@ -10,6 +10,7 @@
   * [List files](#list-files)
   * [Status](#status)
   * [Delete files](#delete-files)
+  * [Rename files](#rename-files)
 
 ## Introduction
 
@@ -359,4 +360,55 @@ Let's say the default configured project is `129xxxxx`. But we need to delete **
 $ smartling-cli files list -s -p 2a1xxxxxx | smartling-cli files delete - -p 2a1xxxxxx
 27 Words To Learn Before You Visit Hawaii.docx deleted
 ....
+```
+
+## Rename files
+
+```
+$ smartling-cli files rename test.json test-rename.json
+```
+
+### Use pipes
+
+Rename all files with suffix `_en.xml` to `_en-us.xml`
+```
+#!/bin/sh
+
+die () {
+    echo >&2 "$@"
+    exit 1
+}
+
+[ "$#" -ge 2 ] || die "2 argument are required, $# provided"
+
+srcLocale=$1
+dstLocale=$2
+mode=${3:-"dryrun"}
+
+./smartling-cli files list -s | grep -e "_$srcLocale.xml" | while read -r oldFileName
+do
+  # newFileName=${oldFileName/_$srcLocale.xml/_$dstLocale.xml}
+  newFileName=$(echo $oldFileName | sed "s/_$srcLocale.xml/_$dstLocale.xml/g")
+  echo -e "Rename file\n\t$oldFileName\n\t$newFileName"
+  if [[ $mode == "apply" ]]; then
+    ./smartling-cli files rename "$oldFileName" "$newFileName"
+  fi
+done
+
+if [[ $mode == "apply" ]]; then
+    echo "=====All files were renamed====="
+else
+    echo "!!!!!No files were renamed!!!!! It was dryrun mode"
+fi
+```
+Now you can test it
+```
+$ ./rename-files.sh ja ja_jp dryrun
+Rename file
+	test1_en.xml
+	test1_en-us.xml
+Rename file
+	/content/geometrixx/en/products/circle-35202_en.xml
+	/content/geometrixx/en/products/circle-35202_en-us.xml
+!!!!!No files were renamed!!!!! It was dryrun mode
 ```
