@@ -149,8 +149,9 @@ $ smartling-cli files push '**.txt'
 
 ### Setting Smartling directives to customize parsing (string capture) behavior
 
+```
 $ smartling-cli files push custom.json --directive translate_paths='{"path":"*/string","key":"{*}/string","instruction":"*/instruction"}'
-
+```
 
 ### Branching \ versioning
 
