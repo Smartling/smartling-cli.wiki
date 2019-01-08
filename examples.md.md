@@ -32,7 +32,7 @@ All examples below assume that you configured credentials, project id and accoun
                          read files.  Depends on command.  [default: .]
 ```
 
-Also would recommend to review template of configuration file [smartling.yml.example](smartling.yml.example). It's very useful in case you have existing "localization project" locally and need to synchronize it with Smartling TMS.
+Also would recommend to review template of configuration file [smartling.yml.example](https://github.com/Smartling/smartling-cli/blob/master/smartling.yml.example). It's very useful in case you have existing "localization project" locally and need to synchronize it with Smartling TMS.
 
 ## Work with projects
 
