@@ -1,6 +1,6 @@
 # Installation
 
-## Latest version: 1.2 _April 2, 2018_
+## Latest version: 1.5 _May 4, 2020_
 ### Windows
 ```
 curl --output smartling-cli.exe https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.windows.exe
