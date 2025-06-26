@@ -13,7 +13,6 @@ See the [Installation](https://github.com/Smartling/smartling-cli/wiki/Installat
 ### What's New in 2.0
 - Updated versions of dependencies
 - Refactored codebase for better maintainability and future extensibility
-- Updated command parameter syntax (see Breaking Changes below)
 - Improved error handling and logging
 - Foundation for upcoming new commands and features
 
@@ -61,7 +60,7 @@ Upload multiple files using pattern matching (note the double quotes):
 smartling-cli files push "**.txt"
 ```
 
-Find more [example usages here](examples).
+Find more [example usages here](Examples).
 
 ## Migration from 1.7
 
