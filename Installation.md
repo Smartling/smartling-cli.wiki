@@ -52,4 +52,4 @@ curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.c
 ## Version Compatibility
 
 - **Version 2.0**: Recommended for all new projects. Features refactored codebase and updated command syntax.
-- **Version 1.7**: Use only if you need legacy compatibility. Note that parameter quoting syntax differs between versions.
+- **Version 1.7**: Use only if you need legacy compatibility.

@@ -17,18 +17,13 @@ See the [Installation](https://github.com/Smartling/smartling-cli/wiki/Installat
 - Improved error handling and logging
 - Foundation for upcoming new commands and features
 
-### Breaking Changes from 1.7
-- **Parameter quoting**: Single quotes in parameters must be replaced with double quotes
-    - Old: `smartling-cli files push '**.txt'`
-    - New: `smartling-cli files push "**.txt"`
-
 ## Basic Help / Documentation
 
 Documentation is built-in. Use the --help option with any command to get detailed help for that specific command.
 
 Examples:
 
-```
+```shell
 smartling-cli --help
 smartling-cli files push --help
 ```
@@ -37,7 +32,7 @@ smartling-cli files push --help
 
 First, create a configuration file that stores the Smartling API authentication parameters for your project or Account. Use the interactive `init` command to create the file in the current directory:
 
-```
+```shell
 smartling-cli init
 ```
 
@@ -47,22 +42,22 @@ If you run init again when there is already a smartling.yml file present, it wil
 ## Example Usages
 
 Display all target locales along with their description, for the currently configured project:
-```
+```shell
 smartling-cli projects locales
 ```
 
 List the source files in the currently configured project:
-```
+```shell
 smartling-cli files list
 ```
 
 Upload a source language file as-is for translation, to the currently configured project, with automatic file type detection:
-```
+```shell
 smartling-cli files push my-file.txt
 ```
 
 Upload multiple files using pattern matching (note the double quotes):
-```
+```shell
 smartling-cli files push "**.txt"
 ```
 
@@ -71,9 +66,8 @@ Find more [example usages here](examples).
 ## Migration from 1.7
 
 Existing users upgrading from version 1.7 should:
-1. Update any scripts or commands that use single quotes around parameters to use double quotes instead
-2. Test existing workflows to ensure compatibility
-3. Review the updated help documentation for any additional changes
+1. Test existing workflows to ensure compatibility
+2. Review the updated help documentation for any additional changes
 
 ## Errors
 
