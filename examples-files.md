@@ -1,135 +1,55 @@
-# Example usages
+Examples of how to use the `files` command.
 
 **Table of content**
+<!-- TOC -->
+* [Upload files](#upload-files)
+  * [Simplest one-file upload](#simplest-one-file-upload)
+  * [One-file upload with URI](#one-file-upload-with-uri)
+  * [Override file type](#override-file-type)
+  * [Upload files by mask](#upload-files-by-mask)
+  * [Setting Smartling directives to customize parsing (string capture) behavior](#setting-smartling-directives-to-customize-parsing-string-capture-behavior)
+  * [Branching \ versioning](#branching--versioning)
+  * [Partial file type override via config file](#partial-file-type-override-via-config-file)
+  * [smartling.yml](#smartlingyml)
+* [Download files](#download-files)
+  * [Download only source files](#download-only-source-files)
+  * [Download translated files](#download-translated-files)
+    * [Use pipes](#use-pipes)
+  * [Copy files between projects](#copy-files-between-projects)
+* [List files](#list-files)
+  * [List of all files in the project](#list-of-all-files-in-the-project)
+  * [List files by mask](#list-files-by-mask)
+  * [Custom output format](#custom-output-format)
+* [Status](#status)
+  * [Files status](#files-status)
+* [Delete files](#delete-files)
+  * [Delete files by mask](#delete-files-by-mask)
+    * [Use pipes](#use-pipes-1)
+  * [Delete all files in the project](#delete-all-files-in-the-project)
+* [Rename files](#rename-files)
+    * [Use pipes](#use-pipes-2)
+<!-- TOC -->
 
-* [Introduction](#introduction)
-* [Projects](#work-with-projects)
-* Files
-  * [Upload files](#upload-files)
-  * [Download files](#download-files)
-  * [List files](#list-files)
-  * [Status](#status)
-  * [Delete files](#delete-files)
-  * [Rename files](#rename-files)
+# Upload files
 
-## Introduction
+## Simplest one-file upload
 
-All examples below assume that you configured credentials, project id and account id by `init` command. But don't forget about "global options" that allows you to override any configuration parameters. An example:
-```
--c --config <file>      Config file in YAML format.
-                         [default: smartling.yml]
--p --project <project>  Project ID to operate on.
-                         This option overrides config value "project_id".
--a --account <account>  Account ID to operate on.
-                         This option overrides config value "account_id".
---user <user>           User ID which will be used for authentication.
-                         This option overrides config value "user_id".
---secret <secret>       Token Secret which will be used for authentication.
-                         This option overrides config value "secret".
--s --short              Use short list output, usually outputs only first
-                         column, e.g. file URI in case of files list.
--d --directory <dir>    Sets directory to operate on, usually, to store or to
-                         read files.  Depends on command.  [default: .]
-```
-
-Also would recommend to review template of configuration file [smartling.yml.example](https://github.com/Smartling/smartling-cli/blob/master/smartling.yml.example). It's very useful in case you have existing "localization project" locally and need to synchronize it with Smartling TMS.
-
-## Work with projects
-
-### List of all projects in your account
-
-```
-$ smartling-cli projects list
-2f2xxxxx  Sitecore Connector           en-US
-129xxxxx  Wordpress Connector          en
-855xxxxx  Drupal Connector             en
-7c7xxxxx  Word files                   en
-```
-
-### Information about project
-
-```
-$ smartling-cli projects info
-ID       2f2xxxxx
-ACCOUNT  a3exxxxx
-NAME     Test site
-LOCALE   en-US: English (United States)
-STATUS   active
-```
-
-### Listing all target locales
-
-Display all target project locales along with their description.
-```
-$ smartling-cli projects locales
-zh-CN  Chinese (Simplified)     true
-en-AU  English (Australia)      true
-fr-FR  French (France)          true
-de-DE  German (Germany)         true
-it-IT  Italian (Italy)          true
-ru-RU  Russian                  true
-es     Spanish (International)  true
-
-```
-
-### Listing only locale IDs
-
-Display short form of locales list. You can use `-s` or `--short` option
-
-```
-$ smartling-cli projects locales -s
-zh-CN
-nl-NL
-de-DE
-```
-
-### Display only source locale
-
-```
-$ smartling-cli projects locales --source
-en-US  English (United States)
-```
-
-Display short form of source locale.
-
-```
-$ smartling-cli projects locales --source -s
-en-US
-```
-
-### Display only enabled target locales
-
-Display only enable locales using extended output formatting.
-
-```
-$ smartling-cli projects locales --format='{{if .Enabled}}{{.LocaleID}}{{end}}\n'
-zh-CN
-nl-NL
-de-DE
-```
-
-Read more about [Golang templates](https://golang.org/pkg/text/template).
-
-## Upload files
-
-### Simplest one-file upload
-
-Upload file as is for translation with automatic file type detection.
+Upload the file as is for translation, using automatic file type detection.
 
 ```
 $ smartling-cli files push my-file.txt
 ```
 
-### One-file upload with URI
+## One-file upload with URI
 
-Pushes specified `my-file.txt` from the local directory into Smartling with
-using remote URI `/my/super/file.txt`.
+Pushes the specified `my-file.txt` from your local directory into Smartling
+using the URI `/my/super/file.txt`.
 
 ```
 $ smartling-cli files push my-file.txt /my/super/file.txt
 ```
 
-### Override file type
+## Override file type
 
 Pushes specified `README.md` from the local directory into Smartling as plaintext file.
 
@@ -138,32 +58,31 @@ $ smartling-cli files push README.md --type plaintext
 README.md overwritten [3 strings 28 words]
 ```
 
-### Upload files by mask
+## Upload files by mask
 
-Uploads all `txt` files from local directory (and all subdirectories) into
-Smartling. *Note* single quotes, it's not shell expansion syntax.
+Uploads all `txt` files from your local directory (including subdirectories) into Smartling. *Note:* Single quotes are used here to prevent shell expansion.
 
 ```
 $ smartling-cli files push '**.txt'
 ```
 
-### Setting Smartling directives to customize parsing (string capture) behavior
+## Setting Smartling directives to customize parsing (string capture) behavior
 
 ```
 $ smartling-cli files push custom.json --directive translate_paths='{"path":"*/string","key":"{*}/string","instruction":"*/instruction"}'
 ```
 
-### Branching \ versioning
+## Branching \ versioning
 
-Uploads all `txt` files from local directory (and all subdirectories) into
-Smartling, prefixing each path with `testing` (use `-b` or `--branch` option)
+Uploads all `txt` files from your local directory (and all subdirectories) into
+Smartling, prefixing each path with `testing` (using the `-b` or `--branch` option)
 
 ```
 $ smartling-cli files push '**.txt' -b 'testing'
 testing/test.txt new [3 strings 28 words]
 ```
 
-If your work directory is git workspace then you can configure CLI to detect the current branch name and use it as prefix.
+If your working directory is a git workspace, you can configure the CLI to use your current branch name as a prefix.
 
 ```
 $ smartling-cli files push '**.txt' --branch '@auto'
@@ -171,16 +90,15 @@ $ smartling-cli files push '**.txt' --branch '@auto'
 master/test.txt new [3 strings 28 words]
 ```
 
-### Partial file type override via config file
+## Partial file type override via config file
 
-Pushes `txt` and `md` files, but overrides `md` file type to `plaintext` using
-configuration file (see below)
+Pushes `txt` and `md` files, but overrides `md` file type to `plaintext` using the configuration file (see below)
 
 ```
 $ smartling-cli files push '**.{txt,md}'
 ```
 
-#### smartling.yml
+## smartling.yml
 
 ```yaml
 # authentication parameters
@@ -191,16 +109,16 @@ files:
             type: "plaintext"
 ```
 
-CLI looks for configuration file in work directory. But you can always set explicit  path where to look for configuration file (`-c` or `--config` option)
+The CLI searches for a configuration file in your working directory. However, you can always specify an explicit path for the configuration file using the `-c` or `--config` option
 
 ```
 $ smartling-cli -c smartling.yml files push '**.{txt,md}'
 ```
 
 
-## Download files
+# Download files
 
-### Download only source files
+## Download only source files
 
 ```
 $ smartling-cli files pull **test.xml --source
@@ -209,9 +127,9 @@ downloaded test.xml 0%
 downloaded master\test.xml 0%
 ```
 
-### Download translated files files
+## Download translated files
 
-Download translated files by mask and just for a couple locales
+Download translated files using masks and specify only certain locales.
 
 ```
 $ smartling-cli files pull '**test.xml' -l es -l fr-FR
@@ -225,7 +143,7 @@ downloaded master/test_fr-FR.xml 0%
 
 ### Use pipes
 
-Get list of files and filter files only which have `_` or `-` in URI and then download original files
+Get a list of files and filter files only which have `_` or `-` in URI and then download original files
 
 ```
 $ smartling-cli files list '**test.*' --short | grep '[_-]' | smartling-cli files pull --source
@@ -236,7 +154,7 @@ downloaded content/geometrixx-outdoors/en-96925_de.xml 0%
 downloaded content/geometrixx/en-31001_de.xml 0%
 ```
 
-### Copy files between projects
+## Copy files between projects
 
 Download all `properties` files locally from the configured project
 
@@ -256,11 +174,11 @@ files/ep2.properties new [1 strings 2 words]
 files/ep5.properties new [1 strings 3 words]
 ```
 
-Also you can specify another credentials for `push` command in case a target project sits in another account.
+Additionally, you can specify different credentials for the `push` command if the target project belongs to a different account.
 
-## List files
+# List files
 
-### List of all files in project
+## List of all files in the project
 
 ```
 $ smartling-cli files list
@@ -273,9 +191,9 @@ $ smartling-cli files list
 ....
 ```
 
-### List files by mask
+## List files by mask
 
-Get list of file URIs filtered by mask and return only file URIs
+Get a list of file URIs filtered by a mask and display only the file URIs
 ```
 $ smartling-cli files list '**test.xml' --short
 /files/placeholder_test.xml
@@ -284,9 +202,9 @@ master/test.xml
 test.xml
 ```
 
-### Custom output format
+## Custom output format
 
-Use another format for rendering data in table and use more complex mask
+Use a different format for rendering data in the table and use a more complex mask.
 
 ```
 $ smartling-cli files list '**{id,_}**.xml' --format='{{.FileType}}\t{{.FileURI}}\n'
@@ -298,11 +216,11 @@ xml  test_dropbox_variants_ns2.xml
 xml  test_keys.xml
 ```
 
-## Status
+# Status
 
-### Files status
+## Files status
 
-Get full overview for your local and remote files
+Get a comprehensive overview of your local and remote files
 
 ```
 $ smartling-cli files status
@@ -331,11 +249,11 @@ test2_fr-FR.json                        fr-FR  missing  0%      0     0
 ```
 
 
-## Delete files
+# Delete files
 
-### Delete files by mask
+## Delete files by mask
 
-Delete all files from `master` branch
+Delete all files from the `master` branch
 
 ```
 $ smartling-cli files delete 'master/**'
@@ -344,7 +262,7 @@ master/test.xml deleted
 
 ### Use pipes
 
-Delete files listed in `files-list.txt` file
+Delete files listed in the `files-list.txt` file
 
 ```
 $ cat files-list.txt | smartling-cli files delete -
@@ -353,9 +271,9 @@ $ cat files-list.txt | smartling-cli files delete -
 test.xml deleted
 ```
 
-### Delete all files in project
+## Delete all files in the project
 
-Let's say the default configured project is `129xxxxx`. But we need to delete **all** files in another project (`2a1xxxxxx`) but use configured credentials
+Let's say your default configured project is `129xxxxx`. However, you need to delete **all** files in another project (`2a1xxxxxx`) while still using your configured credentials
 
 ```
 $ smartling-cli files list -s -p 2a1xxxxxx | smartling-cli files delete - -p 2a1xxxxxx
@@ -363,7 +281,7 @@ $ smartling-cli files list -s -p 2a1xxxxxx | smartling-cli files delete - -p 2a1
 ....
 ```
 
-## Rename files
+# Rename files
 
 ```
 $ smartling-cli files rename test.json test-rename.json

@@ -4,11 +4,11 @@ A CLI interface for the [Smartling Translation Management Platform's APIs](https
 
 ## Installation
 
-See the [Installation](https://github.com/Smartling/smartling-cli/wiki/Installation) page for all options and instructions.
+Refer to the [Installation](installation) page for complete options and detailed instructions.
 
 ## Version Information
 
-**Current Version: 2.0** - Features a significantly refactored codebase with improved architecture and updated command syntax.
+**Current Version: 2.0** - This version features a significantly refactored codebase with improved architecture and updated command syntax.
 
 ### What's New in 2.0
 - Updated versions of dependencies
@@ -29,14 +29,14 @@ smartling-cli files push --help
 
 ## Initial Configuration
 
-First, create a configuration file that stores the Smartling API authentication parameters for your project or Account. Use the interactive `init` command to create the file in the current directory:
+First, create a configuration file that stores the Smartling API authentication parameters for your project or account. Use the interactive `init` command to create the file in your current directory:
 
 ```shell
 smartling-cli init
 ```
 
-After running through the init, a smartling.yml file will be created in the current directory.
-If you run init again when there is already a smartling.yml file present, it will *overwrite* the current file.
+After completing the initialization process, a smartling.yml file will be created in your current directory.
+Note that if you run init again when a smartling.yml file already exists, it will *overwrite* the existing file.
 
 ## Example Usages
 
@@ -60,14 +60,14 @@ Upload multiple files using pattern matching (note the double quotes):
 smartling-cli files push "**.txt"
 ```
 
-Find more [example usages here](Examples).
+Find more [example usages here](examples).
 
 ## Migration from 1.7
 
-Existing users upgrading from version 1.7 should:
-1. Test existing workflows to ensure compatibility
-2. Review the updated help documentation for any additional changes
+If you're upgrading from version 1.7, we recommend that you:
+1. Test your existing workflows to ensure compatibility
+2. Review the updated help documentation for any significant changes
 
 ## Errors
 
-The CLI Tool uses standard out and standard error (stdout / stderr) to log its actions and error conditions.
+The CLI tool uses standard output and standard error (stdout/stderr) to log its actions and report error conditions.
