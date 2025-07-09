@@ -22,5 +22,5 @@ We also recommend reviewing the template for the configuration file [smartling.y
 **Examples**
 
 Links to detailed examples of each command:
-* [`projects` command](examples-projects)
-* [`files` command](examples-files)
+* [`projects` command](Projects-command-examples)
+* [`files` command](Files-command-examples)
