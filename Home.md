@@ -11,7 +11,7 @@
 * [Errors](#errors)
 <!-- TOC -->
 
-# Smartling CLI 2.0
+# Smartling CLI 2.1
 
 A CLI interface for the [Smartling Translation Management Platform's APIs](https://api-reference.smartling.com/) in Go.
 

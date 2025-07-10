@@ -1,6 +1,6 @@
 # Installation
 
-## Version 2.0 - Latest _Released 2025_
+## Version 2.1 - Latest _Released 2025_
 
 ### Windows
 ```
