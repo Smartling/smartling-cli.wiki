@@ -1,55 +1,214 @@
 # Installation
 
-## Version 2.1 - Latest _Released 2025_
+## Latest Release - Version 2.2
+
+**Current stable version with job-based workflows and machine translation capabilities.**
 
 ### Windows
-```
+```bash
 curl --output smartling-cli.exe https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.windows.exe
 ```
 
 ### macOS
-```
+```bash
 curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.darwin \
 && sudo chmod +x smartling-cli \
 && sudo mv smartling-cli /usr/local/bin/
 ```
 
 ### Linux
-```
+```bash
 curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux \
 && sudo chmod +x smartling-cli \
 && sudo mv smartling-cli /usr/local/bin/
 ```
 
-### From sources
-```
-go get github.com/Smartling/smartling-cli
+### From Source
+```bash
+go install github.com/Smartling/smartling-cli@latest
 ```
 
-## Version 1.7 - Legacy _May 4, 2020_
+## Version Compatibility
 
-If you need the previous version for compatibility reasons:
+| Version | Status | Key Features | Use Case |
+|---------|--------|--------------|----------|
+| **2.2** | **Current** | Job-based uploads, MT commands, enhanced config | **Recommended for all users** |
+| 2.1 | Stable | MT commands, config hierarchy | Use if 2.2 has compatibility issues |
+| 1.7 | Legacy | Basic file operations | Legacy systems only |
 
-### Windows
+## Legacy Versions
+
+### Version 2.1
+If you need version 2.1 for compatibility:
+
+**Windows**
+```bash
+curl --output smartling-cli.exe https://github.com/Smartling/smartling-cli/releases/download/2.1/smartling.windows.exe
 ```
+
+**macOS**
+```bash
+curl --output smartling-cli https://github.com/Smartling/smartling-cli/releases/download/2.1/smartling.darwin \
+&& sudo chmod +x smartling-cli \
+&& sudo mv smartling-cli /usr/local/bin/
+```
+
+**Linux**
+```bash
+curl --output smartling-cli https://github.com/Smartling/smartling-cli/releases/download/2.1/smartling.linux \
+&& sudo chmod +x smartling-cli \
+&& sudo mv smartling-cli /usr/local/bin/
+```
+
+### Version 1.7
+**⚠️ Legacy version - use only if required for existing workflows**
+
+**Windows**
+```bash
 curl --output smartling-cli.exe https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.windows-1.7.exe
 ```
 
-### macOS
-```
+**macOS**
+```bash
 curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.darwin-1.7 \
 && sudo chmod +x smartling-cli \
 && sudo mv smartling-cli /usr/local/bin/
 ```
 
-### Linux
-```
+**Linux**
+```bash
 curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux-1.7 \
 && sudo chmod +x smartling-cli \
 && sudo mv smartling-cli /usr/local/bin/
 ```
 
-## Version Compatibility
+## Installation Methods
 
-- **Version 2.0**: Recommended for all new projects. Features a refactored codebase and updated command syntax.
-- **Version 1.7**: Should only be used if you require legacy compatibility.
+<!-- 
+### Package Managers
+
+**Homebrew (macOS)**
+```bash
+# Coming soon - currently use curl method above
+```
+
+**Chocolatey (Windows)**
+```bash
+# Coming soon - currently use curl method above
+```
+
+**APT/YUM (Linux)**
+```bash
+# Coming soon - currently use curl method above
+```
+
+### Docker
+```bash
+# Pull the official image
+docker pull smartling/cli:latest
+
+# Run with volume mount for local files
+docker run -v $(pwd):/workspace smartling/cli:latest files list
+```
+-->
+
+### CI/CD Integration
+
+**GitHub Actions**
+```yaml
+- name: Install Smartling CLI
+  run: |
+    curl -L https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux \
+      -o smartling-cli
+    chmod +x smartling-cli
+    sudo mv smartling-cli /usr/local/bin/
+```
+
+**GitLab CI**
+```yaml
+before_script:
+  - curl -L https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux -o smartling-cli
+  - chmod +x smartling-cli
+  - export PATH="$PWD:$PATH"
+```
+
+**Jenkins**
+```groovy
+pipeline {
+    agent any
+    stages {
+        stage('Install CLI') {
+            steps {
+                sh 'curl -L https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux -o smartling-cli'
+                sh 'chmod +x smartling-cli'
+            }
+        }
+    }
+}
+```
+
+## Verification
+
+Verify your installation:
+
+```bash
+# Check version
+smartling-cli --version
+
+# Test basic functionality
+smartling-cli --help
+
+# Verify authentication setup
+smartling-cli init
+```
+
+## System Requirements
+
+- **Operating System**: Windows 10+, macOS 10.14+, Linux (any modern distribution)
+- **Architecture**: x86_64 (AMD64)
+- **Network**: HTTPS access to `api.smartling.com`
+- **Disk Space**: ~20MB for binary and configuration
+
+## Troubleshooting
+
+### Permission Issues (macOS/Linux)
+```bash
+# If binary is not executable
+chmod +x smartling-cli
+
+# If moved to system path fails
+sudo chown $(whoami) /usr/local/bin/smartling-cli
+```
+
+### Network Issues
+```bash
+# Test connectivity
+curl -I https://api.smartling.com/health
+
+# Use proxy if needed
+export HTTPS_PROXY=http://proxy.company.com:8080
+smartling-cli --help
+```
+
+### Path Issues
+```bash
+# Verify installation location
+which smartling-cli
+
+# Add to PATH if needed (add to ~/.bashrc or ~/.zshrc)
+export PATH="/usr/local/bin:$PATH"
+```
+
+## Next Steps
+
+After installation:
+
+1. **[Configure authentication](Home#initial-configuration)**: Set up your Smartling credentials
+2. **[Review examples](Examples)**: Learn common usage patterns
+3. **[Check migration guide](Home#migration-guide)**: If upgrading from older versions
+
+## Release Information
+
+- **[Latest releases](https://github.com/Smartling/smartling-cli/releases)** - Detailed changelogs and download links
+- **[Version history](https://github.com/Smartling/smartling-cli/releases)** - All previous versions
+- **[Breaking changes](Home#breaking-changes)** - Important compatibility notes
