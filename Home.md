@@ -33,6 +33,7 @@ Choose your platform:
 ## Documentation
 
 - **[Getting Started](#initial-configuration)** - First-time setup
+- **[Commands documentation](https://github.com/Smartling/smartling-cli/blob/master/docs/smartling-cli.md)** - Documentation for commands
 - **[Command Examples](Examples)** - Common usage patterns
 - **[Migration Guide](#migration-guide)** - Upgrading from older versions
 - **[Breaking Changes](#breaking-changes)** - Important compatibility notes
