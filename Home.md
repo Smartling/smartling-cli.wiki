@@ -19,9 +19,14 @@ A powerful command-line interface for the [Smartling Translation Management Plat
 
 ## What's New
 
-**Version 2.2** introduces job-based file uploads by default, providing better organization and workflow management. See our [GitHub releases](https://github.com/Smartling/smartling-cli/releases) for detailed release notes.
+The Smartling CLI continues to evolve with new features and improvements. For the latest release information, including new features, bug fixes, and breaking changes, see our [GitHub Releases](https://github.com/Smartling/smartling-cli/releases).
 
-**Version 2.1** added machine translation commands and enhanced configuration management with a clear value hierarchy.
+**Key capabilities include:**
+- Job-based file uploads for better organization and workflow management
+- Machine translation commands for language detection and translation
+- Enhanced configuration management with clear value hierarchy
+- File type override support for flexible file handling
+- Comprehensive command documentation optimized for automation
 
 ## Installation
 

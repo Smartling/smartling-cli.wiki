@@ -1,8 +1,8 @@
 # Installation
 
-## Latest Release - Version 2.2
+## Download the Latest Release
 
-**Current stable version with job-based workflows and machine translation capabilities.**
+Visit our [GitHub Releases](https://github.com/Smartling/smartling-cli/releases) page to find the latest stable version and release notes. Below are installation instructions for all platforms.
 
 ### Windows
 ```bash
@@ -32,8 +32,13 @@ go install github.com/Smartling/smartling-cli@latest
 
 | Version | Status | Key Features | Use Case |
 |---------|--------|--------------|----------|
-| **2.2** | **Current** | Job-based uploads, MT commands, enhanced config | **Recommended for all users** |
-| 2.1 | Stable | MT commands, config hierarchy | Use if 2.2 has compatibility issues |
+| **[Latest](https://github.com/Smartling/smartling-cli/releases)** | **Current** | See [release notes](https://github.com/Smartling/smartling-cli/releases) for details | **Recommended for all users** |
+| 2.5 | Stable | Enhanced documentation, Cobra v1.10.1, LLM-optimized docs | Latest stable release |
+| 2.4.1 | Stable | File type override support | Flexible file handling |
+| 2.4 | Stable | Updated file type support, improved file handling | Enhanced file operations |
+| 2.3 | Stable | Fixed files push with upload directives | Bug fixes for uploads |
+| 2.2 | Stable | Job-based uploads, enhanced config | Job workflow support |
+| 2.1 | Stable | MT commands, config hierarchy | Machine translation features |
 | 1.7 | Legacy | Basic file operations | Legacy systems only |
 
 ## Legacy Versions
@@ -209,6 +214,5 @@ After installation:
 
 ## Release Information
 
-- **[Latest releases](https://github.com/Smartling/smartling-cli/releases)** - Detailed changelogs and download links
 - **[Version history](https://github.com/Smartling/smartling-cli/releases)** - All previous versions
 - **[Breaking changes](Home#breaking-changes)** - Important compatibility notes
