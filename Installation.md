@@ -1,32 +1,90 @@
 # Installation
 
-## Download the Latest Release
+## Install
 
-Visit our [GitHub Releases](https://github.com/Smartling/smartling-cli/releases) page to find the latest stable version and release notes. Below are installation instructions for all platforms.
-
-### Windows
+**macOS (Apple Silicon):**
 ```bash
-curl --output smartling-cli.exe https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.windows.exe
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_darwin_arm64_v8.0/smartling-cli
+chmod +x smartling-cli && sudo mv smartling-cli /usr/local/bin/
 ```
 
-### macOS
+**macOS (Intel):**
 ```bash
-curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.darwin \
-&& sudo chmod +x smartling-cli \
-&& sudo mv smartling-cli /usr/local/bin/
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_darwin_amd64_v1/smartling-cli
+chmod +x smartling-cli && sudo mv smartling-cli /usr/local/bin/
 ```
 
-### Linux
+**Linux (x86_64):**
 ```bash
-curl --output smartling-cli https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling.linux \
-&& sudo chmod +x smartling-cli \
-&& sudo mv smartling-cli /usr/local/bin/
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_linux_amd64_v1/smartling-cli
+chmod +x smartling-cli && sudo mv smartling-cli /usr/local/bin/
 ```
 
-### From Source
+**Linux (arm64 — Graviton, Raspberry Pi 64-bit):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_linux_arm64_v8.0/smartling-cli
+chmod +x smartling-cli && sudo mv smartling-cli /usr/local/bin/
+```
+
+**Linux deb / Debian, Ubuntu (x86_64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling_latest_linux_amd64.deb
+sudo dpkg -i smartling_latest_linux_amd64.deb
+```
+
+**Linux deb / Debian, Ubuntu (arm64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling_latest_linux_arm64.deb
+sudo dpkg -i smartling_latest_linux_arm64.deb
+```
+
+**Linux rpm / RHEL, Fedora, Amazon Linux (x86_64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling_latest_linux_amd64.rpm
+sudo rpm -i smartling_latest_linux_amd64.rpm
+```
+
+**Linux rpm / RHEL, Fedora, Amazon Linux (arm64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling_latest_linux_arm64.rpm
+sudo rpm -i smartling_latest_linux_arm64.rpm
+```
+
+The deb/rpm packages install the binary as `/usr/bin/smartling-cli` with a `/usr/bin/smartling` alias.
+
+**Windows (x86_64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_windows_amd64_v1/smartling-cli.exe
+```
+
+**Windows (arm64):**
+```bash
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/smartling-cli_windows_arm64_v8.0/smartling-cli.exe
+```
+
+**From source:**
 ```bash
 go install github.com/Smartling/smartling-cli@latest
 ```
+
+**Verify (optional):**
+
+```bash
+# Get the checksum manifest
+curl -OL https://smartling-connectors-releases.s3.amazonaws.com/cli/checksums.txt
+
+# Verify deb/rpm packages directly (filenames already match)
+sha256sum -c checksums.txt --ignore-missing      # Linux
+shasum -a 256 -c checksums.txt                   # macOS
+```
+
+For raw binary downloads, the file lands as `smartling-cli` locally but is listed in `checksums.txt` under its archive name (e.g. `smartling-cli_latest_linux_amd64`). Compare the hashes manually:
+
+```bash
+sha256sum smartling-cli                          # or shasum -a 256 on macOS
+grep smartling-cli_latest_linux_amd64 checksums.txt
+```
+The two hex values should match. Substitute `darwin_arm64`, `linux_arm64`, `windows_amd64.exe`, etc. for your platform.
 
 ## Version Compatibility
 
